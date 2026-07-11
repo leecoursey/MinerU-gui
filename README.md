@@ -134,13 +134,15 @@ To update the GUI, pull the new source and run the appropriate start command aga
 
 This is an early `0.1.x` project extracted from a working personal installation. Treat releases as experimental until they have been exercised across the published Windows/Linux test matrix.
 
+See the [product roadmap](ROADMAP.md) for current priorities, release-readiness goals, and explicit non-goals. Roadmap stages describe intended outcomes rather than promised dates.
+
 ## MinerU attribution
 
 This project is an independent GUI that invokes MinerU. It is not affiliated with or endorsed by the MinerU maintainers. MinerU is governed by its own [license and additional terms](https://github.com/opendatalab/MinerU/blob/master/LICENSE.md), including attribution requirements for online services. Review those terms for your use case.
 
 ## Contributing and security
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+See [ROADMAP.md](ROADMAP.md), [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ## License
 

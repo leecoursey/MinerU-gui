@@ -3,6 +3,9 @@ description: Suggest an improvement to the focused archival workflow
 title: "[Feature]: "
 labels: [enhancement]
 body:
+  - type: markdown
+    attributes:
+      value: Review ROADMAP.md before submitting. The core project is intentionally focused on local, one-document-at-a-time archival processing.
   - type: textarea
     id: use_case
     attributes:
@@ -16,9 +19,17 @@ body:
       label: Proposed behavior
     validations:
       required: true
+  - type: textarea
+    id: roadmap
+    attributes:
+      label: Roadmap fit
+      description: Which roadmap stage or guiding principle does this support? If it is not listed, explain why it belongs in the core project.
+    validations:
+      required: true
   - type: checkboxes
     id: scope
     attributes:
       label: Scope check
       options:
         - label: This can remain optional and does not require a bulk-processing workflow.
+          required: true

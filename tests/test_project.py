@@ -28,6 +28,13 @@ class ProjectSafetyTests(unittest.TestCase):
         self.assertIn("archival scans", readme)
         self.assertIn("one document", readme)
 
+    def test_roadmap_preserves_focused_scope(self):
+        roadmap = (ROOT / "ROADMAP.md").read_text(encoding="utf-8").lower()
+        self.assertIn("one archival document at a time", roadmap)
+        self.assertIn("explicit non-goals", roadmap)
+        self.assertIn("bulk document queue", roadmap)
+        self.assertIn("llm systems", roadmap)
+
 
 if __name__ == "__main__":
     unittest.main()
