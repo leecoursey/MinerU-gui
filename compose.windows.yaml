@@ -1,0 +1,4 @@
+services:
+  mineru-gui:
+    environment:
+      MINERU_GUI_OPEN_FOLDER: "true"

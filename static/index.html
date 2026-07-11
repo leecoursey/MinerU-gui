@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MinerU Archival GUI</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/batch.css">
+  <script>try{if(localStorage.getItem('mineru-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span class="mark">M</span><div><h1>MinerU Archival GUI</h1><p>One-document archival workspace</p></div></div>
+      <div class="header-controls"><div id="health" class="health"><span></span> Connecting</div><button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Enable dark mode"><span class="theme-icon" aria-hidden="true">◐</span><span id="theme-label">Dark mode</span></button></div>
+    </header>
+
+    <section class="grid">
+      <form id="job-form" class="panel upload-panel">
+        <input id="upload-token" name="upload_token" type="hidden" value="">
+        <div class="eyebrow">New extraction</div>
+        <label id="drop-zone" class="drop-zone">
+          <input id="file" name="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff,.docx,.pptx,.xlsx" required>
+          <div class="upload-icon">↑</div>
+          <strong id="file-label">Choose a document</strong>
+          <span>or drop it here</span>
+          <small>PDF, image, Word, PowerPoint, or Excel</small>
+        </label>
+
+        <div class="options">
+          <label><span class="field-label">Backend <button class="info-button" type="button" aria-label="About processing backend">i</button><span class="info-tip" role="tooltip">Chooses the MinerU processing engine. Hybrid balances accuracy and broad document support. Default: Hybrid.</span></span><select name="backend" id="backend"><option value="hybrid-engine">Hybrid — recommended</option><option value="vlm-engine">VLM</option><option value="pipeline">Pipeline</option></select></label>
+          <label><span class="field-label">Method <button class="info-button" type="button" aria-label="About parsing method">i</button><span class="info-tip" role="tooltip">Controls how text is read. Automatic detects whether direct text extraction or OCR is appropriate. Default: Automatic.</span></span><select name="method"><option value="auto">Automatic</option><option value="txt">Text extraction</option><option value="ocr">OCR</option></select></label>
+          <label id="effort-wrap"><span class="field-label">Effort <button class="info-button" type="button" aria-label="About processing effort">i</button><span class="info-tip" role="tooltip">Controls Hybrid processing depth. Medium is faster; High adds more detailed image and chart analysis. Default: Medium.</span></span><select name="effort"><option value="medium">Medium — faster</option><option value="high">High — image analysis</option></select></label>
+          <label><span class="field-label">Processing window size <button class="info-button" type="button" aria-label="About processing window size">i</button><span class="info-tip" role="tooltip">Sets how many PDF pages MinerU holds in each native processing window. Smaller values reduce peak memory use. Default: 64 pages.</span></span><input name="block_size" type="number" min="1" max="1000" value="64"><small class="hint">MinerU native pages per window</small></label>
+          <div class="page-range"><label><span class="field-label">Start page <button class="info-button" type="button" aria-label="About start page">i</button><span class="info-tip" role="tooltip">The first PDF page to process, using zero-based numbering. It is filled after scanning. Default: 0.</span></span><input id="start-page" name="start_page" type="number" min="0" placeholder="First"></label><label><span class="field-label">End page <button class="info-button" type="button" aria-label="About end page">i</button><span class="info-tip" role="tooltip">The final PDF page to process, using zero-based numbering. It is filled with the document's last page after scanning.</span></span><input id="end-page" name="end_page" type="number" min="0" placeholder="Last"></label><small id="page-range-note" class="page-range-note">Zero-based; populated after the document is scanned.</small></div>
+        </div>
+        <details class="advanced-controls">
+          <summary><span>Advanced Controls</span><small>Optional MinerU settings</small></summary>
+          <div class="advanced-grid">
+            <label><span class="field-label">Formula recognition <button class="info-button" type="button" aria-label="About formula recognition">i</button><span class="info-tip" role="tooltip">Detects mathematical formulas and converts them to LaTeX. Default: Enabled.</span></span><select name="formula_enabled"><option value="true">Enabled</option><option value="false">Disabled</option></select></label>
+            <label><span class="field-label">Table recognition <button class="info-button" type="button" aria-label="About table recognition">i</button><span class="info-tip" role="tooltip">Detects tables and converts their structure to HTML. Default: Enabled.</span></span><select name="table_enabled"><option value="true">Enabled</option><option value="false">Disabled</option></select></label>
+            <label><span class="field-label">Cross-page table merge <button class="info-button" type="button" aria-label="About cross-page table merging">i</button><span class="info-tip" role="tooltip">Joins a table that continues from one page onto the next. Default: Enabled.</span></span><select name="table_merge_enabled"><option value="true">Enabled</option><option value="false">Disabled</option></select></label>
+            <label><span class="field-label">Image/chart analysis <button class="info-button" type="button" aria-label="About image and chart analysis">i</button><span class="info-tip" role="tooltip">Analyzes meaningful images and charts. Hybrid Medium effort may disable it automatically. Default: Enabled.</span></span><select name="image_analysis"><option value="true">Enabled</option><option value="false">Disabled</option></select></label>
+            <label><span class="field-label">OCR language <button class="info-button" type="button" aria-label="About OCR language">i</button><span class="info-tip" role="tooltip">Helps the Pipeline backend recognize scanned text in a known language. Default: Automatic.</span></span><select name="language"><option value="">Automatic</option><option value="ch">Chinese</option><option value="ch_server">Chinese server</option><option value="korean">Korean</option><option value="arabic">Arabic</option><option value="cyrillic">Cyrillic</option><option value="east_slavic">East Slavic</option><option value="devanagari">Devanagari</option><option value="ta">Tamil</option><option value="te">Telugu</option><option value="ka">Kannada</option><option value="th">Thai</option><option value="el">Greek</option></select></label>
+            <label><span class="field-label">Client-side output generation <button class="info-button" type="button" aria-label="About client-side output generation">i</button><span class="info-tip" role="tooltip">Builds Markdown and content lists locally from MinerU's intermediate result. Default: Disabled.</span></span><select name="client_side_output"><option value="false">Disabled</option><option value="true">Enabled</option></select></label>
+            <label><span class="field-label">PDF render timeout (seconds) <button class="info-button" type="button" aria-label="About PDF render timeout">i</button><span class="info-tip" role="tooltip">Stops an unresponsive PDF page-rendering operation after this many seconds. Default: 300.</span></span><input name="render_timeout" type="number" min="1" max="86400" value="300"></label>
+            <label><span class="field-label">PDF render workers <button class="info-button" type="button" aria-label="About PDF render workers">i</button><span class="info-tip" role="tooltip">Controls how many PDF pages can be rendered concurrently. More workers use more CPU and memory. Default: 3.</span></span><input name="render_threads" type="number" min="1" max="64" value="3"></label>
+            <label><span class="field-label">Hybrid batch ratio <button class="info-button" type="button" aria-label="About hybrid batch ratio">i</button><span class="info-tip" role="tooltip">Controls small-model batch size and VRAM use for Hybrid processing. Default: Automatic based on GPU memory.</span></span><input name="hybrid_batch_ratio" type="number" min="1" max="64" placeholder="Automatic"></label>
+            <label><span class="field-label">API request concurrency <button class="info-button" type="button" aria-label="About API request concurrency">i</button><span class="info-tip" role="tooltip">Limits simultaneous requests handled by MinerU's local API service. Default: 3.</span></span><input name="api_concurrency" type="number" min="1" max="32" value="3"></label>
+            <label><span class="field-label">Delete uploaded source after success <button class="info-button" type="button" aria-label="About deleting the uploaded source">i</button><span class="info-tip" role="tooltip">Removes the GUI's uploaded copy only after MinerU finishes successfully, reducing duplicate storage. Failed or cancelled jobs keep their source for diagnosis. MinerU-generated output files are not removed. Default: Yes.</span></span><select name="delete_source_after_success"><option value="true">Yes</option><option value="false">No</option></select></label>
+            <label><span class="field-label">Delete diagnostic files after success <button class="info-button" type="button" aria-label="About deleting diagnostic files">i</button><span class="info-tip" role="tooltip">Removes the layout PDF, middle JSON, and model JSON after a successful run. Markdown, images, origin PDF, and content-list JSON files are kept. Default: Yes.</span></span><select name="delete_diagnostics_after_success"><option value="true">Yes</option><option value="false">No</option></select></label>
+          </div>
+        </details>
+        <button id="submit" class="primary" type="submit">Run MinerU <span>→</span></button>
+        <p id="form-error" class="error"></p>
+      </form>
+
+      <section class="panel activity-panel">
+        <div class="panel-heading"><div><div class="eyebrow">Activity</div><h2>Recent jobs</h2></div><button id="refresh" class="icon-button" title="Refresh">↻</button></div>
+        <div id="jobs" class="jobs"><div class="empty">No jobs yet. Select a document to begin.</div></div>
+      </section>
+    </section>
+
+    <section id="details" class="panel details hidden">
+      <div class="panel-heading">
+        <div><div class="eyebrow">Selected job</div><h2 id="detail-title">Output</h2></div>
+        <div class="actions"><button id="cancel" class="secondary hidden">Cancel</button></div>
+      </div>
+      <div class="status-row"><span id="detail-status" class="badge"></span><span id="page-count" class="document-count"></span><span id="batch-progress" class="document-count"></span><code id="command"></code></div>
+      <pre id="log">Waiting for output…</pre>
+      <div class="log-tools"><button id="copy-log" class="copy-button" type="button">⧉ Click to copy</button><span id="copy-status" aria-live="polite"></span></div>
+      <div class="files-heading"><div class="files-title"><h3>Generated files</h3><button id="open-location" class="primary small hidden" type="button">Open File Location</button></div><span id="file-count"></span></div>
+      <div id="outputs" class="outputs"><div class="empty">Files will appear here when generated.</div></div>
+    </section>
+  </main>
+  <dialog id="delete-dialog" class="confirm-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+    <form method="dialog">
+      <div class="danger-icon" aria-hidden="true">!</div>
+      <h2 id="delete-title">Delete this job?</h2>
+      <p id="delete-description">This permanently deletes the uploaded document and every generated file for <strong id="delete-job-name"></strong>. This action cannot be undone.</p>
+      <p id="delete-error" class="error" role="alert"></p>
+      <div class="dialog-actions"><button id="delete-cancel" class="secondary neutral" value="cancel">Keep job</button><button id="delete-confirm" class="danger-button" value="default" type="button">Delete job and files</button></div>
+    </form>
+  </dialog>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

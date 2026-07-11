@@ -1,0 +1,25 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  source-and-compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile Python source
+        run: python -m py_compile app.py tests/test_project.py
+      - name: Run project safety tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate base Compose
+        run: docker compose config --quiet
+      - name: Validate GPU Compose override
+        run: docker compose -f compose.yaml -f compose.gpu.yaml config --quiet

@@ -1,0 +1,9 @@
+MinerU Archival GUI
+Copyright 2026 the MinerU Archival GUI contributors
+
+This project is an independent web interface that invokes MinerU.
+It does not include or redistribute MinerU or its models.
+
+MinerU is maintained by the OpenDataLab/MinerU project and is governed by
+its own license and additional terms:
+https://github.com/opendatalab/MinerU/blob/master/LICENSE.md

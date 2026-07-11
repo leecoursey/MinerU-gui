@@ -1,0 +1,3 @@
+services:
+  mineru-gui:
+    gpus: all

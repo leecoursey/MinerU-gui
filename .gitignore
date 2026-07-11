@@ -1,0 +1,9 @@
+data/
+.env
+*.zip
+__pycache__/
+*.py[cod]
+.explorer-bridge.pid
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,11 @@
+.git
+.github
+data
+.env
+*.zip
+__pycache__
+.explorer-bridge.pid
+README.md
+SECURITY.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md

@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest an improvement to the focused archival workflow
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Archival use case
+      description: Explain how this helps the one-document-at-a-time workflow.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This can remain optional and does not require a bulk-processing workflow.
